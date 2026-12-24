@@ -1,0 +1,45 @@
+/* mobile.css — 폰(900px 이하) 전용 규칙. PC 틀은 건드리지 않음 */
+@media (max-width:900px){
+  :root{--fs:14px;--fs-s:12px;--fs-xs:12px;--fs-l:15px;--fs-tab:18px}
+  .top{height:auto;min-height:52px;flex-wrap:wrap;padding:6px 10px;gap:6px}
+  .logo{font-size:15px}
+  .tabs{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;padding-bottom:4px}
+  .tabs a{padding:6px 10px}
+  .tabs .sep{display:none}
+  .tools{margin-left:auto}
+  .main{padding:8px 10px;gap:8px}
+  /* 폰: 화면(본문) 하나만 세로 스크롤, 카드 안 세로 스크롤 없음(중첩 스크롤 금지), 표는 가로 스크롤만 */
+  .adm .main{overflow-y:auto}
+  .adm .grid2{grid-template-columns:1fr!important;grid-template-rows:auto;flex:none;overflow:visible}
+  .adm .grid2>.card,.adm .main .card{min-height:0;flex:none}
+  .adm .main .card>.bd{overflow-x:auto;overflow-y:visible;flex:none}
+  .adm #anBody,.adm #body{flex:none!important}
+  /* 응답 화면(폰): 부문 칩 + 문항 목록만 스크롤 */
+  .sv{min-height:0}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi .v{font-size:18px}
+  /* 응답 화면: 부문 목록은 위쪽 가로 칩으로 */
+  .sv{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .nav{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none}
+  .nav.card{flex-direction:row}
+  .nav>.hd,.nav .grp{display:none}
+  .nav .bd{display:flex;padding:4px!important;overflow:visible}
+  .nav .it{flex:0 0 auto;border:1px solid var(--line2);border-radius:999px;margin:2px;padding:5px 10px}
+  .nav .it .nm{max-width:150px}
+  .qlist{padding:8px}
+  .qc{padding:10px}
+  .ohead,.orow{grid-template-columns:1fr 64px 64px}
+  .ocell{flex-direction:column;gap:2px;padding:7px 8px}
+  .ocell .no{width:auto}
+  .rb{font-size:11px}
+  .ohead .lf{display:none} .ohead .ls{display:inline} .ohead small{font-size:10px}
+  #skipSec{font-size:12px;padding:4px 8px;white-space:nowrap}
+  .card>.hd{flex-wrap:wrap}
+  .qbar{flex-wrap:wrap;gap:6px}
+  .prog{width:110px}
+  .frm{grid-template-columns:1fr}
+  .pop{left:0!important;top:0!important;width:100vw!important;height:100vh!important;max-width:100vw;max-height:100vh;border-radius:0}
+  .pop .ph{cursor:default;border-radius:0} .pop .rz,.pop .pf{display:none}
+  .subtabs{overflow-x:auto}
+  .subtabs button{white-space:nowrap}
+}

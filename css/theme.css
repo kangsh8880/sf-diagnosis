@@ -1,0 +1,20 @@
+/* theme.css — 다크 모드(마지막에 로드) */
+body.dark{--bg:#1B1F24;--card:#242A31;--line:#3A424C;--line2:#2F363F;--txt:#E6E9ED;--sub:#AAB3BD;--mut:#808A95;--blue:#7FB3E8;--red:#F08A8F;--green:#8CCB9C;
+  --h:#2E3E52;--h2:#28323E;--in:#3A3524;--l1:#4A2E30;--l2:#4A3B26;--l3:#4A4526;--l4:#2F4430;--l5:#2C3D52;--skip:#30363E}
+body.dark .news{background:#3A3322;border-color:#57492A}
+body.dark .news .lb{background:#45391F;border-color:#57492A}
+body.dark .c1{background:#26364A}body.dark .c2{background:#273C2E}body.dark .c3{background:#423B24}body.dark .c4{background:#352D45}body.dark .c5{background:#45303A}body.dark .c6{background:#2C3138}
+body.dark .kpi .t{color:var(--txt)}
+body.dark .info div,body.dark .nav .grp{background:#2A3038}
+body.dark .tb tr.cl:hover td{background:#2C3642}
+body.dark .tb tr.sel td{background:#314256}
+body.dark .tb tr.sel td:first-child{box-shadow:inset 3px 0 0 #E6E9ED}
+body.dark .fbtn.on,body.dark .subtabs button.on{border-color:#E6E9ED}
+body.dark .nav .it.on{box-shadow:inset 4px 0 0 #8DB8E6}
+body.dark .badge.ok{background:#273C2E;border-color:#3E6B48;color:#9ED8A8}
+body.dark .badge.warn{background:#423B24;border-color:#6B5C2A;color:#E9D27A}
+body.dark .badge.err{background:#4A2E30;border-color:#7A3E42;color:#F3A9AD}
+body.dark .chip.s{background:#423B24;border-color:#6B5C2A}body.dark .chip.l{background:#2C3D52;border-color:#4A6A8E}
+body.dark .hx{background:#262B31}
+body.dark .mine{color:#E9C46A}
+body.dark .skel{background:linear-gradient(90deg,#2F363F,#39414B,#2F363F);background-size:200% 100%}

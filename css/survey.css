@@ -1,0 +1,137 @@
+/* survey.css — 응답 화면 디자인(시작 화면·부문별 질문 화면·완료 화면). 파스텔 · 테두리 회색 · 강조 빨강/파랑 */
+/* ── 시작 화면 */
+.start{padding:6px 0}
+.scard{overflow:hidden}
+.hero{text-align:center;padding:14px 20px 12px;background:linear-gradient(135deg,#EAF4FB 0%,#EEF7F0 55%,#FDF7E6 100%);border-bottom:1px solid var(--line2)}
+.hero h2{margin:0 0 4px;font-size:22px;display:inline-flex;align-items:center;gap:10px}
+.hero .hmk{width:36px;height:36px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:19px}
+.hero .lead{margin:0 auto 10px;max-width:920px;line-height:1.55;color:var(--sub);font-size:var(--fs)}
+.lvrib{display:flex;align-items:stretch;justify-content:center;gap:4px;flex-wrap:wrap}
+.lvc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:150px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.lvc b{font-size:var(--fs-s)} .lvc small{font-size:var(--fs-xs);color:var(--sub)}
+.lvc.l1{background:var(--l1);border-color:var(--l1b)}.lvc.l2{background:var(--l2);border-color:var(--l2b)}.lvc.l3{background:var(--l3);border-color:var(--l3b)}.lvc.l4{background:var(--l4);border-color:var(--l4b)}.lvc.l5{background:var(--l5);border-color:var(--l5b)}
+.lvrib .ar{font-style:normal;color:#A9B1BA;font-size:10px;display:flex;align-items:center}
+.start .bd{padding:12px 20px 14px}
+.info{grid-template-columns:repeat(4,1fr);margin:0 0 10px}
+.info div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:7px 10px;background:#FAFBFC}
+.info .ic{font-size:17px;line-height:1}
+.info b{margin:2px 0 0}
+.subm{display:flex;justify-content:center;margin:0 auto 10px;white-space:normal;text-align:center}
+.sh{display:flex;align-items:center;gap:8px;margin:4px 0 6px;flex-wrap:wrap}
+.sh .sn{width:24px;height:24px;border-radius:50%;background:var(--h);border:1px solid #9DBAD6;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--fs-s);color:var(--blue)}
+.sh b{font-size:var(--fs-l)}
+.sh .note{flex:1 1 300px}
+.fgrid{grid-template-columns:repeat(7,1fr);gap:8px;margin:0 0 10px}
+.fbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:8px 8px;min-height:86px;transition:transform .12s,box-shadow .12s,background .12s}
+.fbtn:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(20,30,50,.10);background:#F7FAFD}
+.fbtn .fi{font-size:20px;line-height:1.1}
+.fbtn .fn{font-weight:800;font-size:var(--fs);line-height:1.3}
+.fbtn small{text-align:center;line-height:1.35;margin-top:1px}
+.fbtn.on{border:2px solid #222;background:var(--h2);padding:7px 7px;box-shadow:0 4px 10px rgba(20,30,50,.10)}
+.fbtn{overflow:hidden;padding-left:16px}
+.fbtn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:transparent;transition:width .12s,background .12s}
+.fbtn:hover::before{width:10px;background:#BFE3C4}
+.fbtn.on::before{width:10px;background:#9CC98A}
+.fbtn.on{padding-left:15px}
+.rgrid .fbtn{padding-left:16px} .rgrid .fbtn.on{padding-left:15px}
+body.dark .fbtn:hover::before{background:#3E6B48} body.dark .fbtn.on::before{background:#5E9B6B}
+.fbtn.on::after{content:'✔';position:absolute;top:5px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.rgrid .fbtn{min-height:44px;padding:8px}
+.rgrid .fbtn.on{padding:7px}
+.gorow #goStart,.gorow #goOn{font-size:17px;letter-spacing:.5px}
+/* ── 질문 화면: 부문 목록 */
+.nav .it{position:relative;gap:8px;padding:5px 10px}
+.nav .lt{flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:#F1F3F6;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--fs-xs);color:var(--sub)}
+.nav .it.on .lt{background:var(--h);border-color:#9DBAD6;color:var(--blue)}
+.nav .it.full .lt{background:var(--l4);border-color:var(--l4b);color:#2F6B3E}
+.nav .it .nb{position:absolute;left:0;bottom:0;height:3px;background:#B9D9AC;border-radius:0 2px 2px 0}
+.nav .it .ct{font-size:var(--fs-xs);padding:1px 7px;border-radius:999px;border:1px solid var(--line2);background:var(--card)}
+.nav .it.full .ct{border-color:#B9D9AC;background:#EEF7EA}
+/* 부문 목록 시인성 보완: 글자 크게·진하게, 내 분야 노란 바탕, 현재 부문 파란 강조, 높이 채움 */
+.nav>.hd{font-size:var(--fs-l)}
+.nav>.hd .st{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;background:#FFF6D6;border:1px solid #E3C36A;color:#7A5A00;font-weight:700}
+.nav .it .nm{color:#1F2933;font-size:15px;font-weight:600}
+.nav .it .ct{color:#4A5560;font-weight:600;font-size:var(--fs-s)}
+.nav .it.mine{background:#FFFBEA}
+.nav .it.mine .lt{background:#FFF1C2;border-color:#E3C36A;color:#7A5A00}
+.nav .it:hover{background:#EEF5FC}
+.nav .it.on{background:#DCEBF8;box-shadow:inset 4px 0 0 var(--blue)}
+.nav .it.on .nm{color:var(--blue);font-weight:800}
+.nav .it.on .lt{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav .it.part .ct{color:var(--blue);border-color:#9DBAD6;background:#EAF4FB}
+.nav .it.full .ct{color:#2F6B3E}
+.nav .it .nb{height:4px;background:#7FB86C}
+.nav .mine{color:#C99A00}
+@media (min-width:901px){
+  .nav{display:flex;flex-direction:column}
+  #nav{flex:1 1 auto;display:flex;flex-direction:column}
+  #nav .it{flex:1 1 0;min-height:34px}
+}
+body.dark .nav .it .nm{color:#E6E9ED} body.dark .nav .it .ct{color:#C4CBD3}
+body.dark .nav .it.mine{background:#2E2A1C} body.dark .nav .it.mine .lt{background:#4A3F1E;border-color:#8A7230;color:#F0D78A}
+body.dark .nav .it.on{background:#26364A;box-shadow:inset 4px 0 0 #8DB8E6} body.dark .nav .it.on .nm{color:#A9CCF0} body.dark .nav .it.on .lt{background:#5E8DBF;border-color:#5E8DBF}
+body.dark .nav .it.part .ct{background:#26364A;border-color:#5E8DBF;color:#A9CCF0}
+body.dark .nav>.hd .st{background:#3A3322;border-color:#8A7230;color:#F0D78A}
+/* 질문 화면: 부문 머리 */
+.shd{background:linear-gradient(90deg,var(--h2),var(--card));border-radius:var(--r) var(--r) 0 0}
+.shd #secT{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-l)}
+.lt.big{width:28px;height:28px;border-radius:9px;background:var(--h);border:1px solid #9DBAD6;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue)}
+.sprog{width:120px;height:7px;border-radius:4px;background:var(--line2);overflow:hidden}
+.sprog>i{display:block;height:100%;background:#9CC98A;transition:width .2s}
+/* 질문 카드 */
+.qlist{background:#F7F9FB}
+.qc{position:relative;padding:12px 14px 12px 18px;box-shadow:var(--sh);transition:border-color .15s}
+.qc::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:#C9D9EA}
+.qc.ok::before{background:#9CC98A}
+.qc.ok{border-color:#C9DFC0}
+.qc .qh{align-items:center}
+.qc .qid{background:var(--h);border:1px solid #9DBAD6;border-radius:7px;padding:1px 8px;font-size:var(--fs-s)}
+.qst{font-size:var(--fs-xs);border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--mut);background:var(--card)}
+.qst.ok{border-color:#B9D9AC;background:#EEF7EA;color:#2F6B3E;font-weight:700}
+.qc .qt{margin:8px 0 6px}
+.qc .qk{display:flex;gap:8px;align-items:baseline;background:#F7F9FB;border:1px dashed var(--line);border-radius:8px;padding:5px 10px;margin-bottom:10px}
+.qc .qk b{flex:0 0 auto;color:var(--txt);font-size:var(--fs-xs)}
+/* 답안 표: 제목줄 가운데 정렬, 단계 표시는 단계 색 알약 */
+.ohead>span:first-child{text-align:center}
+.ohead>span{align-items:center}
+.ocell{align-items:center}
+.ocell .no{display:inline-flex;align-items:center;justify-content:center;width:104px;padding:3px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:var(--fs-xs)}
+.orow.o1 .no{background:var(--l1);border-color:var(--l1b)}.orow.o2 .no{background:var(--l2);border-color:var(--l2b)}.orow.o3 .no{background:var(--l3);border-color:var(--l3b)}
+.orow.o4 .no{background:var(--l4);border-color:var(--l4b)}.orow.o5 .no{background:var(--l5);border-color:var(--l5b)}.orow.o0 .no{background:var(--skip);border-color:var(--skipb);border-style:dashed}
+.orow.cur .no{box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.rb::before{transition:border-color .12s}
+.orow:hover .rc:not(:disabled)::before{border-color:#C9A35A}
+.orow:hover .rt:not(:disabled)::before{border-color:#7FA9D6}
+.ext{border-top:1px dashed var(--line2);padding-top:8px}
+/* 하단 바 */
+.qbar{background:var(--card);border-radius:0 0 var(--r) var(--r)}
+.qbar .prog{height:9px;width:200px}
+.qbar #submit{padding:6px 18px}
+/* 완료 화면 */
+.done .dic{width:64px;height:64px;margin:6px auto 4px;border-radius:50%;background:var(--l4);border:1px solid var(--l4b);display:flex;align-items:center;justify-content:center;font-size:30px}
+.done .no{display:inline-block;padding:6px 18px;border:1px solid #9DBAD6;border-radius:12px;background:var(--h2)}
+/* 다크 모드 */
+body.dark .hero{background:linear-gradient(135deg,#26364A,#273C2E 55%,#3A3322)}
+body.dark .info div,body.dark .qc .qk,body.dark .qlist{background:#20252B}
+body.dark .nav .lt{background:#2F363F}
+body.dark .fbtn:hover{background:#2A3038}
+body.dark .fbtn.on::after{background:#5E8DBF}
+body.dark .qst.ok,body.dark .nav .it.full .ct{background:#273C2E;border-color:#3E6B48;color:#9ED8A8}
+body.dark .qc.ok{border-color:#3E6B48}
+body.dark .orow.cur .no{box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+/* 폰 */
+@media (max-width:900px){
+  .hero{padding:12px 12px 10px} .hero h2{font-size:18px} .hero .lead{font-size:13px}
+  .lvrib{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px} .lvc{min-width:118px} .lvrib .ar{display:none}
+  .start .bd{padding:10px 12px}
+  .info{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .nav .it .nb{display:none} .nav .lt{width:20px;height:20px}
+  .sprog{width:70px}
+  .qc{padding:10px 10px 10px 14px}
+  .ocell{align-items:flex-start} .ocell .no{width:auto}
+  .qbar .prog{width:110px}
+}
+@media (min-width:901px) and (max-width:1250px){ .fgrid{grid-template-columns:repeat(5,1fr)} }
