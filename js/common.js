@@ -75,11 +75,17 @@ var U = (function () {
     opts = opts || {}; const c = cfg();
     const tabs = opts.noMenu ? '' : MENU.map(m => m === '|' ? '<span class="sep"></span>' : `<a href="${m[0]}" class="${m[0] === active ? 'on' : ''}">${m[1]}</a>`).join('');
     const md = mode() === 'gas' ? '<span class="badge ok" id="mdBadge" title="응답이 Google 시트에 저장됩니다">● 서버 연결</span>' : '<span class="badge warn" id="mdBadge" title="GAS 주소가 없어 이 기기 브라우저에만 저장됩니다">● 로컬 시험 모드</span>';
-    const tools = `${opts.news ? '<button class="ib" id="tbNews" title="뉴스바 보이기/숨기기">📰</button>' : ''}<button class="ib" id="tbTheme" title="다크 모드">${document.body.classList.contains('dark') ? '☀️' : '🌙'}</button>${opts.noMenu ? '' : '<button class="ib" id="tbSet" title="설정(GAS 주소·관리자 키·백업)">⚙</button>'}${opts.noMenu ? '' : md}`;
+    // 응답자 화면(noMenu)은 작은 연결 표시만: 실제 서버에 ping 해서 결과로 바꿈
+    const mdS = mode() === 'gas' ? '<span class="badge sm" id="mdBadge" title="서버 연결 확인 중">● 연결 확인 중</span>' : '<span class="badge warn sm" id="mdBadge" title="GAS 주소가 없어 이 기기 브라우저에만 저장됩니다">● 로컬 시험 모드</span>';
+    const tools = `${opts.news ? '<button class="ib" id="tbNews" title="뉴스바 보이기/숨기기">📰</button>' : ''}${opts.noMenu ? mdS : ''}<button class="ib" id="tbTheme" title="다크 모드">${document.body.classList.contains('dark') ? '☀️' : '🌙'}</button>${opts.noMenu ? '' : '<button class="ib" id="tbSet" title="설정(GAS 주소·관리자 키·백업)">⚙</button>'}${opts.noMenu ? '' : md}`;
     const h = document.createElement('header'); h.className = 'top';
     h.innerHTML = `<div class="logo"><span class="mk">🏭</span><span id="appTitle">${esc(c.title)}</span></div><nav class="tabs">${tabs}</nav><div class="tools">${tools}</div>`;
     $('.app').prepend(h);
     $('#tbTheme').onclick = toggleTheme;
+    if (opts.noMenu && mode() === 'gas') {
+      const bd = $('#mdBadge'), set = (cls, t, tip) => { if (!bd) return; bd.className = 'badge sm ' + cls; bd.textContent = t; bd.title = tip; };
+      API.ping().then(() => set('ok', '● 서버 연결', '응답이 서버(Google 시트)에 저장됩니다')).catch(e => set('err', '● 연결 오류', '서버에 연결하지 못했습니다: ' + (e && e.message || e) + ' · 응답은 이 기기에 임시 저장되며 제출 때 다시 시도합니다'));
+    }
     if ($('#tbSet')) $('#tbSet').onclick = settings;
     if (opts.news) { const n = document.createElement('div'); n.className = 'news'; n.id = 'news'; n.innerHTML = '<span class="lb">📰 뉴스</span><div class="rail"><div class="run" id="newsRun">불러오는 중…</div></div><button class="x" id="newsX" title="닫기">✕</button>'; h.after(n);
       const st = () => { const hide = ls.get('sfd_news_hide', false); n.classList.toggle('hide', hide); $('#tbNews').classList.toggle('off', hide); };
